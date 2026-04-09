@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Cristiana Ebenezer | Brillo Divino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dorado: #c5a059; 
+            --dorado-brillo: #fff3b0; /* Un dorado más claro para el resplandor */
+            --celeste: #a9d6e5;
+            --celeste-brillo: #e0f7fa; /* Un celeste muy claro para el resplandor */
+            --blanco: #ffffff;
+            --fondo: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--fondo);
+            background-image: radial-gradient(circle at center, #ffffff 0%, #eef2f3 100%);
+            color: #444;
+            overflow: hidden; 
+            height: 100vh;
+        }
+
+        /* --- MARCO DORADO --- */
+        .border-frame {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid var(--dorado);
+            box-shadow: inset 0 0 20px rgba(197, 160, 89, 0.2);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* --- DESTELLOS SUPER BRILLANTES (SPARKLES) --- */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            /* La sombra inicial, se sobrescribe en el script con colores aleatorios */
+            box-shadow: 0 0 15px 3px rgba(255, 255, 255, 0.8);
+            animation: twinkle var(--duration) infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0) translate(0, 0); }
+            50% { opacity: 1; transform: scale(1.3) translate(var(--move-x), var(--move-y)); }
+        }
+
+        /* --- CONTENIDO --- */
+        .main-content {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            color: var(--dorado);
+            letter-spacing: 8px;
+            margin-bottom: 5px;
+            /* Resplandor más fuerte en el título */
+            text-shadow: 0 0 25px rgba(197, 160, 89, 0.5), 0 0 10px rgba(197, 160, 89, 0.3);
+        }
+
+        .radio-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--celeste);
+            margin-bottom: 50px;
+            /* Ligero resplandor en el subtítulo */
+            text-shadow: 0 0 15px rgba(169, 214, 229, 0.4);
+        }
+
+        /* --- BOTONES --- */
+        .button-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .btn {
+            padding: 20px 30px;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 3px;
+            transition: all 0.5s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border: 1px solid var(--dorado);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover::after {
+            opacity: 1;
+        }
+
+        .btn-radio {
+            background: var(--dorado);
+            color: white;
+            box-shadow: 0 15px 30px rgba(197, 160, 89, 0.3), 0 0 10px rgba(197, 160, 89, 0.2);
+        }
+
+        .btn-radio:hover {
+            background: white;
+            color: var(--dorado);
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.5), 0 0 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-location {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--celeste);
+            border-color: var(--celeste);
+        }
+
+        .btn-location:hover {
+            background: var(--celeste);
+            color: white;
+            box-shadow: 0 10px 20px rgba(169, 214, 229, 0.4), 0 0 15px rgba(169, 214, 229, 0.2);
+        }
+
+        /* --- DIRECCIÓN --- */
+        .address-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-top: 1px double var(--dorado);
+            background: rgba(255, 255, 255, 0.5); /* Ligero fondo para legibilidad */
+            border-radius: 5px;
+        }
+
+        .address-text {
+            font-size: 0.9rem;
+            color: #555;
+            letter-spacing: 1.5px;
+            line-height: 1.6;
+        }
+
+        .barrio {
+            color: var(--dorado);
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 8px;
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="border-frame"></div>
+
+    <main class="main-content">
+        <h1>EBENEZER</h1>
+        <p class="radio-title">Radio Cristiana Ebenezer</p>
+
+        <div class="button-stack">
+            <a href="https://www.facebook.com/eben.ezer.930016" target="_blank" class="btn btn-radio">Escuchar Radio en Vivo</a>
+
+            <a href="https://www.google.com/maps/place/Mateo+Bootz+4400,+B1665 José+C.+Paz,+Provincia+de+Buenos+Aires" target="_blank" class="btn btn-location">
+                📍 Ubicación de la Iglesia
+            </a>
+            
+            <div class="address-box">
+                <p class="address-text">
+                    MATEO BOOTZ 4400<br>
+                    <strong>(En medio de Mateo Bootz)</strong>
+                </p>
+                <span class="barrio">Barrio Las Acacias · José C. Paz</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Sistema de destellos (Sparkles) - BRILLO MEJORADO
+        const body = document.body;
+        const sparkleCount = 60; // Aumenté ligeramente el número
+
+        for (let i = 0; i < sparkleCount; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            
+            // Tamaño aleatorio, algunos más grandes
+            const size = Math.random() * 6 + 2 + 'px';
+            sparkle.style.width = size;
+            sparkle.style.height = size;
+            
+            // Posición aleatoria
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.left = Math.random() * 100 + '%';
+            
+            // Colores más intensos y resplandecientes
+            const colors = ['#ffffff', '#fff3b0', '#e0f7fa'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            sparkle.style.background = color;
+            
+            // Aumenté significativamente el box-shadow para más brillo
+            sparkle.style.boxShadow = `0 0 20px 5px ${color}`;
+            
+            // Añadí desenfoque a algunos para efecto difuso
+            if(Math.random() > 0.5) {
+                sparkle.style.filter = 'blur(1px)';
+            }
+            
+            // Duración y retraso aleatorios
+            sparkle.style.setProperty('--duration', Math.random() * 4 + 2 + 's');
+            sparkle.style.animationDelay = Math.random() * 5 + 's';
+            
+            // Movimiento ligero aleatorio
+            sparkle.style.setProperty('--move-x', (Math.random() - 0.5) * 20 + 'px');
+            sparkle.style.setProperty('--move-y', (Math.random() - 0.5) * 20 + 'px');
+            
+            body.appendChild(sparkle);
+        }
+    </script>
+
+</body>
+</html>
